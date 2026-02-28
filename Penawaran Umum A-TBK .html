@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Program A-TBK - ANHAR Foundation</title>
+    <!-- Menggunakan Font dari Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Menggunakan FontAwesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- RESET & BASIC STYLE --- */
+        :root {
+            --primary: #0f4c81; /* Biru Profesional */
+            --primary-dark: #0a3d6b;
+            --secondary: #f39c12; /* Oranye Emas untuk Aksen */
+            --secondary-hover: #e67e22;
+            --dark: #2c3e50;
+            --light: #f8f9fa;
+            --white: #ffffff;
+            --gray: #6c757d;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --shadow: 0 5px 15px rgba(0,0,0,0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--dark);
+            background-color: var(--light);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; color: inherit; transition: 0.3s; }
+        ul { list-style: none; }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+        .btn-primary:hover { background-color: var(--primary-dark); transform: translateY(-2px); }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        .btn-secondary:hover { background-color: var(--secondary-hover); transform: translateY(-2px); }
+
+        /* --- HEADER & NAV --- */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            padding: 0.8rem 0;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 20px; /* Jarak antar logo */
+        }
+
+        .header-logo {
+            height: 85px; /* Ukuran Logo Diperbesar */
+            width: auto;
+            object-fit: contain;
+            transition: transform 0.3s;
+        }
+        
+        .header-logo:hover {
+            transform: scale(1.05);
+        }
+
+        .nav-cta {
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* --- HERO SECTION --- */
+        .hero {
+            background: linear-gradient(rgba(15, 76, 129, 0.9), rgba(44, 62, 80, 0.85)), 
+                        url('https://picsum.photos/seed/professional/1920/1080.jpg');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 7rem 20px 5rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 0.8rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.95;
+        }
+
+        .hero-highlight {
+            color: var(--secondary);
+            font-weight: 600;
+        }
+
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            background: rgba(255,255,255,0.1);
+            padding: 1.5rem 2rem;
+            border-radius: 10px;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--secondary);
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .hero-cta-wrapper {
+            margin-top: 2.5rem;
+        }
+
+        /* --- SECTIONS GENERAL --- */
+        section {
+            padding: 5rem 20px;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 3.5rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .section-header h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 4px;
+            background-color: var(--secondary);
+            margin: 0 auto;
+            border-radius: 2px;
+        }
+
+        /* --- METHODOLOGY --- */
+        .method-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+        }
+
+        .method-card {
+            background: white;
+            padding: 2.5rem 1.5rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: 0.3s;
+            border-bottom: 4px solid transparent;
+        }
+
+        .method-card:hover { transform: translateY(-10px); border-bottom-color: var(--secondary); }
+
+        .method-icon {
+            width: 70px;
+            height: 70px;
+            background: rgba(15, 76, 129, 0.1);
+            color: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            margin: 0 auto 1.5rem;
+        }
+
+        .method-card h3 { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .method-card p { color: var(--gray); font-size: 0.9rem; }
+
+        /* --- BENEFITS --- */
+        .benefits-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            background: white;
+            padding: 3rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .benefit-col {
+            flex: 1;
+            min-width: 300px;
+        }
+
+        .benefit-col h3 {
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .benefit-col.professional h3 { color: var(--secondary); }
+
+        .benefit-list li {
+            margin-bottom: 12px;
+            padding-left: 30px;
+            position: relative;
+            font-size: 1rem;
+        }
+
+        .benefit-list li::before {
+            content: '\f00c';
+            font-family: 'Font Awesome 6 Free';
+            font-weight: 900;
+            position: absolute;
+            left: 0;
+            top: 2px;
+            color: var(--success);
+        }
+
+        /* --- PRICING --- */
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .price-card {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eee;
+            transition: 0.3s;
+        }
+        
+        .price-card:hover { transform: translateY(-5px); }
+
+        .price-header {
+            background-color: var(--primary);
+            color: white;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .price-header.secondary { background-color: var(--secondary); }
+
+        .price-header h3 { font-size: 1.5rem; margin-bottom: 0.5rem; }
+        .price-header p { font-size: 0.9rem; opacity: 0.9; margin-bottom: 1rem; }
+        
+        .price-tag-display {
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+
+        .price-body { padding: 2.5rem; flex-grow: 1; display: flex; flex-direction: column; justify-content: space-between; }
+
+        .price-features { margin-bottom: 2rem; }
+        .price-features li {
+            font-size: 0.95rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #555;
+        }
+        
+        .price-features li i { color: var(--success); margin-top: 4px; }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 4rem 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            display: inline-block;
+        }
+        
+        .footer-logo span { color: var(--secondary); }
+
+        .footer-about p { opacity: 0.8; font-size: 0.95rem; }
+
+        .footer-contact h4 {
+            color: var(--secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1.1rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 1rem;
+            opacity: 0.9;
+        }
+        
+        .contact-item a:hover { color: var(--secondary); text-decoration: underline; }
+        
+        .contact-item i { width: 20px; text-align: center; }
+
+        .copyright {
+            text-align: center;
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.85rem;
+            opacity: 0.6;
+        }
+
+        /* --- RESPONSIVE --- */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-container { flex-direction: column; gap: 1rem; text-align: center; }
+            
+            .logo-container { 
+                flex-direction: row; 
+                justify-content: center; 
+                gap: 15px; 
+            }
+            .header-logo { height: 60px; }
+            
+            .benefits-container { padding: 1.5rem; }
+            .stats-container { flex-direction: column; gap: 1.5rem; }
+            .stat-item { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVIGASI -->
+    <header>
+        <div class="container nav-container">
+            <div class="logo-container">
+                <!-- KIRI: Logo A-TBK -->
+                <img src="https://z-cdn-media.chatglm.cn/files/11a1e703-6b07-4df8-8236-ec299511c401.jpg?auth_key=1871749309-256606f77be246d0847f8fd9ec0ebc88-0-a0200e945d7e832fd182201833dee6c7" alt="A-TBK Logo" class="header-logo">
+                
+                <!-- KANAN: Logo ANHAR Foundation -->
+                <img src="https://z-cdn-media.chatglm.cn/files/fed9f1e0-dfd7-4309-90c7-e466579aefed.jpg?auth_key=1871749309-f77447609eec493ba80e388e5a1aaa1f-0-5f20094ce1d2e6cc3ba8ab39072cfcc0" alt="ANHAR Foundation Logo" class="header-logo">
+            </div>
+            <div class="nav-cta">
+                <a href="#program" class="btn btn-primary">Lihat Paket</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="container">
+            <h1>Kenali Potensi Diri Anda.<br>Capai Kesuksesan Karir.</h1>
+            <p>Program unggulan dari <strong>ANHAR Foundation</strong> untuk membantu individu memahami potensi, karakter, dan gaya belajar secara mendalam.</p>
+            <p class="hero-highlight">
+                <i class="fa-solid fa-check-circle"></i> Grafologi &bull; Hypno &bull; NLP &bull; Psikotest
+            </p>
+            <p style="font-size: 0.9rem; margin-top: 0.5rem; opacity: 0.8;">
+                Dikembangkan sejak 2001 dengan tingkat akurasi tinggi.
+            </p>
+
+            <!-- Statistik Section -->
+            <div class="stats-container">
+                <div class="stat-item">
+                    <span class="stat-number">20+</span>
+                    <span class="stat-label">Tahun Pengalaman</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">58.000++</span>
+                    <span class="stat-label">Alumni Sukses</span>
+                </div>
+            </div>
+
+            <div class="hero-cta-wrapper">
+                <a href="#program" class="btn btn-secondary">Pilih Paket Anda</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGI -->
+    <section id="methodology">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pendekatan Ilmiah</h2>
+                <div class="line"></div>
+            </div>
+            <div class="method-grid">
+                <div class="method-card">
+                    <div class="method-icon"><i class="fa-solid fa-signature"></i></div>
+                    <h3>Grafologi</h3>
+                    <p>Analisis tulisan tangan & tanda tangan untuk memetakan karakter bawah sadar.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon"><i class="fa-solid fa-microscope"></i></div>
+                    <h3>Hypno & NLP</h3>
+                    <p>Pendekatan komunikasi bawah sadar untuk membangun fokus dan motivasi.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon"><i class="fa-solid fa-clipboard-user"></i></div>
+                    <h3>Psikotest</h3>
+                    <p>Tes kepribadian terstandar untuk validasi data potensi diri.</p>
+                </div>
+                <div class="method-card">
+                    <div class="method-icon"><i class="fa-solid fa-chess-board"></i></div>
+                    <h3>VAKOG</h3>
+                    <p>Pemetaan gaya belajar (Visual, Auditori, Kinestetik) agar efektif.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANFAAT -->
+    <section id="benefits" style="background-color: white;">
+        <div class="container">
+            <div class="section-header">
+                <h2>Manfaat Program</h2>
+                <div class="line"></div>
+            </div>
+            <div class="benefits-container">
+                <div class="benefit-col">
+                    <h3><i class="fa-solid fa-user-graduate"></i> Paket Pelajar</h3>
+                    <ul class="benefit-list">
+                        <li>Lebih percaya diri memahami diri sendiri</li>
+                        <li>Mengetahui gaya belajar terbaik & efektif</li>
+                        <li>Terarah dalam memilih jurusan pendidikan lanjut</li>
+                        <li>Paham potensi terpendam dan kelebihan diri</li>
+                        <li>Mendapat laporan profil karakter lengkap</li>
+                    </ul>
+                </div>
+                <div class="benefit-col professional">
+                    <h3><i class="fa-solid fa-briefcase"></i> Paket Profesional</h3>
+                    <ul class="benefit-list">
+                        <li>Mengoptimalkan potensi leadership & manajerial</li>
+                        <li>Strategi komunikasi efektif dalam bisnis</li>
+                        <li>Membaca karakter kandidat saat rekrutmen</li>
+                        <li>Meningkatkan produktivitas tim kerja</li>
+                        <li>Perencanaan karir yang tepat sasaran</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HARGA & PAKET -->
+    <section id="program">
+        <div class="container">
+            <div class="section-header">
+                <h2>Investasi Masa Depan</h2>
+                <p>Pilih paket yang sesuai dengan kebutuhan Anda saat ini</p>
+                <div class="line"></div>
+            </div>
+
+            <div class="pricing-grid">
+                <!-- PAKET 1: PELAJAR -->
+                <div class="price-card">
+                    <div class="price-header">
+                        <h3>PAKET PELAJAR</h3>
+                        <p>Untuk Pengembangan Diri & Pendidikan</p>
+                        <div class="price-tag-display">Rp 250.000</div>
+                    </div>
+                    <div class="price-body">
+                        <ul class="price-features">
+                            <li><i class="fa-solid fa-check-circle"></i> Laporan Profil Karakter Lengkap</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Rekomendasi Jurusan Pendidikan</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Metode Belajar Paling Efektif</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Analisis Potensi Bakat Terpendam</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Tips Konsentrasi & Fokus Belajar</li>
+                        </ul>
+                        <button onclick="openWA('Saya Memilih A-TBK Paket Pelajar')" class="btn btn-primary" style="width: 100%;">Pilih Paket Ini</button>
+                    </div>
+                </div>
+
+                <!-- PAKET 2: PROFESIONAL -->
+                <div class="price-card">
+                    <div class="price-header secondary">
+                        <h3>PAKET PROFESIONAL</h3>
+                        <p>Untuk Karir, Bisnis & Organisasi</p>
+                        <div class="price-tag-display">Rp 350.000</div>
+                    </div>
+                    <div class="price-body">
+                        <ul class="price-features">
+                            <li><i class="fa-solid fa-check-circle"></i> Laporan Profil Karakter & Kepribadian</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Pemetaan Gaya Komunikasi Bisnis</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Analisis Potensi Leadership</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Strategi Pengembangan Karir</li>
+                            <li><i class="fa-solid fa-check-circle"></i> Insight untuk Rekrutmen & Manajemen Tim</li>
+                        </ul>
+                        <button onclick="openWA('Saya Memilih A-TBK Paket Profesional')" class="btn btn-secondary" style="width: 100%;">Pilih Paket Ini</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER / CONTACT -->
+    <footer id="contact">
+        <div class="footer-grid">
+            <div class="footer-col footer-about">
+                <div class="footer-logo">
+                    <i class="fa-solid fa-building-columns"></i> ANHAR <span>Foundation</span>
+                </div>
+                <p>Lembaga Training & Pengembangan SDM berpengalaman lebih dari 20 tahun dalam pelatihan pendidikan, karakter, dan pengembangan potensi individu.</p>
+            </div>
+            
+            <div class="footer-col footer-contact">
+                <h4>Hubungi Kami</h4>
+                <!-- Link WA langsung -->
+                <div class="contact-item">
+                    <i class="fa-solid fa-phone"></i>
+                    <a href="https://wa.me/6285215544115" target="_blank">085215544115</a>
+                </div>
+                <div class="contact-item">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>anharfoundation@gmail.com</span>
+                </div>
+                <!-- Link Website -->
+                <div class="contact-item">
+                    <i class="fa-solid fa-globe"></i>
+                    <a href="https://anharfoundation.com/" target="_blank">anharfoundation.com</a>
+                </div>
+                <!-- Link Instagram -->
+                <div class="contact-item">
+                    <i class="fa-brands fa-instagram"></i>
+                    <a href="https://www.instagram.com/anhar_foundation/" target="_blank">@anhar_foundation</a>
+                </div>
+                <!-- Link Google Maps Baru -->
+                <div class="contact-item">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                    <a href="https://www.google.com/maps/place/ANHAR+Foundation/data=!4m2!3m1!1s0x0:0xb117593157899438?sa=X&ved=1t:2428&ictx=111" target="_blank">Lihat Lokasi di Google Maps</a>
+                </div>
+            </div>
+
+            <div class="footer-col">
+                <h4>Mulai Perubahan</h4>
+                <p style="margin-bottom: 1rem; opacity: 0.8;">Konsultasikan kebutuhan Anda atau daftarkan diri Anda sekarang juga.</p>
+                <!-- Tombol Hubungi Sekarang -> WA -->
+                <button onclick="openWA('Halo, saya ingin menghubungi tim ANHAR Foundation.')" class="btn btn-secondary">
+                    <i class="fa-brands fa-whatsapp"></i> Hubungi Sekarang
+                </button>
+            </div>
+        </div>
+
+        <div class="copyright">
+            &copy; 2026 ANHAR Foundation x Ideal Digital Advertising. All Rights Reserved.
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Nomor WA yang sama untuk tombol dinamis
+        const phoneNumber = "6285215544115";
+
+        function openWA(message) {
+            const encodedMessage = encodeURIComponent(message);
+            // Menggunakan format link yang diminta
+            const waLink = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
+            window.open(waLink, '_blank');
+        }
+    </script>
+</body>
+</html>
